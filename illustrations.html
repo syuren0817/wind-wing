@@ -410,8 +410,33 @@
 }
 
 .lightbox-nav[hidden] {
-  display: none;
-}</style>
+  display: none;}
+
+/* 動物切り替えボタン */
+.animal-button {
+  background: #f1f9fc;
+  color: #426a7b;
+  border: 1px solid #c9e0e9;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.animal-button:hover {
+  background: #dceff6;
+  border-color: #65a9c8;
+}
+
+.animal-button.active {
+  background: #65a9c8;
+  color: white;
+  border-color: #65a9c8;
+}
+
+</style>
 
 <!-- Google Analytics (Wind Wing) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NL97V8QTQ"></script>
@@ -497,6 +522,17 @@
 
 </div>
 
+      <div class="animal-tabs" id="animal-tabs" role="group" aria-label="動物の種類" hidden>
+        <button class="animal-button active" data-animal="all" aria-pressed="true">すべて</button>
+        <button class="animal-button" data-animal="hebi" aria-pressed="false">ヘビ</button>
+        <button class="animal-button" data-animal="inu" aria-pressed="false">イヌ</button>
+        <button class="animal-button" data-animal="neko" aria-pressed="false">ネコ</button>
+        <button class="animal-button" data-animal="nezumi" aria-pressed="false">ネズミ</button>
+        <button class="animal-button" data-animal="ryuu" aria-pressed="false">リュウ</button>
+        <button class="animal-button" data-animal="tora" aria-pressed="false">トラ</button>
+        <button class="animal-button" data-animal="usagi" aria-pressed="false">ウサギ</button>
+        <button class="animal-button" data-animal="usi" aria-pressed="false">ウシ</button>
+      </div>
       <div class="gallery-grid" id="kigurumi-gallery">
         <!-- ここにイラストを追加していきます -->
       </div>
@@ -620,7 +656,7 @@ const illustrations = [
     subcategory: "character",
     title: "ナギ｜うさぎの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/nagi-usagi01.png",
+    image: "images/kigurumi/character/usagi/nagi-usagi01.png",
     productUrl: ""
   },
   {
@@ -628,7 +664,7 @@ const illustrations = [
     subcategory: "character",
     title: "ナギ｜ヘビの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/nagi-hebi01.png",
+    image: "images/kigurumi/character/hebi/nagi-hebi01.png",
     productUrl: ""
   },
   {
@@ -636,7 +672,7 @@ const illustrations = [
     subcategory: "character",
     title: "ナギ｜イヌの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/nagi-inu01.png",
+    image: "images/kigurumi/character/inu/nagi-inu01.png",
     productUrl: ""
   },
   {
@@ -644,7 +680,7 @@ const illustrations = [
     subcategory: "character",
     title: "ナギ｜ネコの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/nagi-neko01.png",
+    image: "images/kigurumi/character/neko/nagi-neko01.png",
     productUrl: ""
   },
   {
@@ -652,7 +688,7 @@ const illustrations = [
     subcategory: "character",
     title: "ナギ｜リュウの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/nagi-ryuu01.png",
+    image: "images/kigurumi/character/ryuu/nagi-ryuu01.png",
     productUrl: ""
   },
   {
@@ -660,7 +696,7 @@ const illustrations = [
     subcategory: "character",
     title: "トワ｜トラの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/towa-tora01.png",
+    image: "images/kigurumi/character/tora/towa-tora01.png",
     productUrl: ""
   },
   {
@@ -668,7 +704,7 @@ const illustrations = [
     subcategory: "character",
     title: "トワ｜ウシの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/towa-usi01.png",
+    image: "images/kigurumi/character/usi/towa-usi01.png",
     productUrl: ""
   },
   {
@@ -676,9 +712,56 @@ const illustrations = [
     subcategory: "character",
     title: "ヒナタ｜ネズミの着ぐるみ",
     description: "Kigurumi Kids",
-    image: "images/kigurumi/character/hinata-nezumi01.png",
+    image: "images/kigurumi/character/nezumi/hinata-nezumi01.png",
     productUrl: ""
   },
+
+  // 着ぐるみイラスト：未登録の40枚を追加
+  ...[
+    { id: "amane", name: "アマネ" },
+    { id: "hinata", name: "ヒナタ" },
+    { id: "nagi", name: "ナギ" },
+    { id: "renn", name: "レン" },
+    { id: "sakuto", name: "サクト" },
+    { id: "towa", name: "トワ" }
+  ].flatMap(character =>
+    [
+      { id: "hebi", name: "ヘビ" },
+      { id: "inu", name: "イヌ" },
+      { id: "neko", name: "ネコ" },
+      { id: "nezumi", name: "ネズミ" },
+      { id: "ryuu", name: "リュウ" },
+      { id: "tora", name: "トラ" },
+      { id: "usagi", name: "ウサギ" },
+      { id: "usi", name: "ウシ" }
+    ]
+    .filter(animal => ![
+      "nagi-usagi",
+      "nagi-hebi",
+      "nagi-inu",
+      "nagi-neko",
+      "nagi-ryuu",
+      "towa-tora",
+      "towa-usi",
+      "hinata-nezumi"
+    ].includes(`${character.id}-${animal.id}`))
+    .map(animal => ({
+      category: "kigurumi",
+      subcategory: "character",
+      title: `${character.name}｜${animal.name}の着ぐるみ`,
+      description: "Kigurumi Kids",
+      image: `images/kigurumi/character/${animal.id}/${character.id}-${animal.id}01.png`,
+      productUrl: ""
+    }))
+  ),
+
+{ category: "kigurumi", subcategory: "character", title: "アマネ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/amane-hebi01.png", productUrl: "" },
+{ category: "kigurumi", subcategory: "character", title: "ヒナタ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/hinata-hebi01.png", productUrl: "" },
+{ category: "kigurumi", subcategory: "character", title: "レン｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/renn-hebi01.png", productUrl: "" },
+{ category: "kigurumi", subcategory: "character", title: "サクト｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/sakuto-hebi01.png", productUrl: "" },
+{ category: "kigurumi", subcategory: "character", title: "トワ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/towa-hebi01.png", productUrl: "" },
+{ category: "kigurumi", subcategory: "character", title: "ナギ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/nagi-hebi01.png", productUrl: "" },
+
 {
   category: "kigurumi",
   subcategory: "video",
@@ -719,20 +802,53 @@ const illustrations = [
 
     // ギャラリーを生成
     let currentSubcategory = "character";
+    let currentAnimal = "all";
+    const animalTabs = document.getElementById("animal-tabs");
+    function getWorks(category) {
+      return illustrations.filter(work => {
+        if (work.category !== category) return false;
+        if (category !== "kigurumi") return true;
+        if ((work.subcategory || "character") !== currentSubcategory) return false;
+        if (currentSubcategory !== "character" || currentAnimal === "all") return true;
+        const folder = work.image.match(/\/character\/([^/]+)\//);
+        return (work.animal || (folder && folder[1])) === currentAnimal;
+      });
+    }
+    document.querySelectorAll(".animal-button").forEach(button => {
+      button.addEventListener("click", () => {
+        currentAnimal = button.dataset.animal;
+        document.querySelectorAll(".animal-button").forEach(item => {
+          const active = item === button;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-pressed", String(active));
+        });
+        renderGallery();
+      });
+    });
+
+function shuffleIllustrations(items) {
+  const shuffled = [...items];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
     function renderGallery() {
+      animalTabs.hidden = currentSubcategory !== "character";
       const categories = ["kigurumi", "novel", "other"];
 
       categories.forEach(category => {
         const gallery = document.getElementById(category + "-gallery");
         const empty = document.getElementById(category + "-empty");
 
-       const works = illustrations.filter(work =>
-  work.category === category &&
-  (
-    category !== "kigurumi" ||
-    (work.subcategory || "character") === currentSubcategory
-  )
-);
+       
+const works = currentAnimal === "all" && category === "kigurumi" && currentSubcategory === "character"
+  ? shuffleIllustrations(getWorks(category))
+  : getWorks(category);
+
 
         gallery.innerHTML = works.map((work, index) => `
           <article class="art-card">
@@ -776,13 +892,7 @@ const illustrations = [
         button.addEventListener("click", () => {
           const category = button.dataset.category;
           const index = Number(button.dataset.index);
-          const works = illustrations.filter(work =>
-  work.category === category &&
-  (
-    category !== "kigurumi" ||
-    (work.subcategory || "character") === currentSubcategory
-  )
-);
+          const works = getWorks(category);
           openLightbox(works[index]);
         });
       });
