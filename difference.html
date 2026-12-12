@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Wind Wingのまちがいさがし。2枚のイラストを見比べて楽しもう！">
+<title>まちがいさがし | Wind Wing</title>
+<style>
+:root{--teal:#397D79;--text:#344C5D;--muted:#71818D;--border:#dce9ed;--blue:#DCEAF5;--green:#D9EFEB}*{box-sizing:border-box}body{margin:0;color:var(--text);background:#fff;font-family:"Yu Gothic",Meiryo,sans-serif;line-height:1.8}a{color:inherit;text-decoration:none}header{border-bottom:1px solid var(--border)}.header-inner{max-width:1100px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{color:var(--teal);font-size:25px;font-weight:bold;letter-spacing:2px}nav{display:flex;gap:20px;font-size:13px}.hero{text-align:center;padding:55px 18px;background:linear-gradient(135deg,#f4f9fb,#eaf6f2)}.english{color:var(--teal);letter-spacing:4px;font-size:12px;font-weight:bold}h1{font-size:clamp(25px,5vw,38px);margin:8px 0}.hero p,.note{color:var(--muted);font-size:14px}main{max-width:1200px;margin:auto;padding:35px 20px 65px}.panel{border:1px solid var(--border);border-radius:18px;background:#f7fafc;padding:clamp(10px,3vw,28px)}h2{text-align:center;font-size:24px;margin:5px 0 18px}.picker,.actions,.navigation{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:18px 0}button,.back{font:inherit;font-weight:bold;cursor:pointer;border:1px solid var(--teal);border-radius:999px;background:white;color:var(--teal);padding:8px 18px}button:hover:not(:disabled),.back:hover{background:var(--green)}button[aria-pressed=true],#toggle-answer{background:var(--teal);color:white}button:disabled{opacity:.4;cursor:default}button:focus-visible,a:focus-visible{outline:3px solid #65a9c8;outline-offset:3px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2vw,20px);align-items:start}.pair figure{margin:0;min-width:0;text-align:center}.image-button{padding:0;border:1px solid var(--border);border-radius:10px;display:block;width:100%;overflow:hidden;background:white;cursor:zoom-in}.image-button img{width:100%;height:auto;display:block}.pair figcaption{font-size:14px;margin:6px 0;color:var(--teal);font-weight:bold}.note,.status,.back-area{text-align:center}.status{min-height:1.8em;font-size:14px}.back-area{margin-top:35px}.back{display:inline-block}footer{text-align:center;border-top:1px solid var(--border);padding:25px;color:var(--muted);font-size:12px}dialog{border:0;padding:12px;background:#172533;color:white;max-width:96vw;max-height:96vh;border-radius:12px;overflow:auto}dialog::backdrop{background:#000b}.zoom-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:0;background:#172533;padding:5px;z-index:1}.zoom-stage{overflow:auto;max-width:88vw;max-height:75vh}.zoom-stage img{display:block;height:auto;max-width:none;margin:auto}.zoom-label{text-align:center;font-size:13px;margin:5px}@media(max-width:600px){main{padding:20px 8px 45px}.hero{padding:35px 12px}.header-inner{padding:12px}.logo{font-size:21px}nav{gap:10px}.picker{gap:6px}.picker button{padding:6px 12px}.pair figcaption{font-size:12px}.note{font-size:12px}h2{font-size:20px}.navigation button{padding:7px 13px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3NL97V8QTQ"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3NL97V8QTQ');</script>
+</head>
+<body>
+<header><div class="header-inner"><a class="logo" href="index.html">Wind Wing</a><nav aria-label="メインメニュー"><a href="index.html">HOME</a><a href="game.html">GAMES</a></nav></div></header>
+<section class="hero"><div class="english">SPOT THE DIFFERENCE</div><h1>🔍 まちがいさがし</h1><p>左右のイラストを見比べて、間違いを探してみよう！<br>制限時間はありません。ゆっくり楽しんでね♪</p></section>
+<main>
+<section class="panel" aria-labelledby="problem-title">
+<h2 id="problem-title">まちがいさがし #01</h2>
+<div class="picker" id="picker" role="group" aria-label="問題を選ぶ"></div>
+<p class="note">画像をクリック・タップすると拡大できます。</p>
+<div class="pair">
+<figure><button class="image-button" id="left-button" type="button" aria-label="元のイラストを拡大"><img id="left-image" alt="元のイラスト"></button><figcaption>イラスト A</figcaption></figure>
+<figure><button class="image-button" id="right-button" type="button" aria-label="間違いのあるイラストを拡大"><img id="right-image" alt="間違いのあるイラスト"></button><figcaption id="right-caption">イラスト B</figcaption></figure>
+</div>
+<p class="status" id="status" role="status"></p>
+<div class="actions"><button id="toggle-answer" type="button" aria-pressed="false">答えを見る</button></div>
+<div class="navigation"><button id="prev" type="button">← 前の問題</button><button id="next" type="button">次の問題 →</button></div>
+</section>
+<div class="back-area"><a href="game.html" class="back">← ゲーム一覧に戻る</a></div>
+</main>
+<footer>© 2026 Wind Wing / 結城朱煉</footer>
+<dialog id="zoom" aria-label="イラストの拡大表示"><div class="zoom-controls"><button id="smaller" type="button">縮小 −</button><button id="larger" type="button">拡大 ＋</button><button id="close-zoom" type="button">閉じる ×</button></div><div class="zoom-stage" id="zoom-stage"><img id="zoom-image" alt="拡大イラスト"></div><p class="zoom-label">拡大後はスクロールして細部を確認できます。</p></dialog>
+<script>
+'use strict';
+// 問題を追加する場合は、この一覧に1行追加してください。
+// id: フォルダ名、original/question/answer: 各画像の拡張子、count: 間違いの数（不明ならnull）
+const problems = [
+  {id:'01',original:'png',question:'png',answer:'png',count:3},
+  {id:'02',original:'png',question:'png',answer:'png',count:4},
+  {id:'03',original:'png',question:'png',answer:'png',count:5},
+  {id:'04',original:'png',question:'png',answer:'png',count:5},
+  {id:'05',original:'jpg',question:'jpg',answer:'jpg',count:5},
+  {id:'06',original:'jpg',question:'jpg',answer:'png',count:6}
+];
+const $=id=>document.getElementById(id);
+let current=0,showAnswer=false,scale=1;
+const left=$('left-image'),right=$('right-image'),picker=$('picker'),dialog=$('zoom'),zoomImage=$('zoom-image');
+function path(p,key){return `images/difference/${p.id}/${key}.${p[key]}`;}
+const buttons=problems.map((p,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`#${p.id}`;b.addEventListener('click',()=>select(i));picker.append(b);return b;});
+function renderRight(){const p=problems[current];right.src=path(p,showAnswer?'answer':'question');right.alt=showAnswer?'正解箇所を示したイラスト':'間違いのあるイラスト';$('right-caption').textContent=showAnswer?'イラスト B（答え）':'イラスト B';$('right-button').setAttribute('aria-label',right.alt+'を拡大');$('toggle-answer').textContent=showAnswer?'答えを隠す':'答えを見る';$('toggle-answer').setAttribute('aria-pressed',String(showAnswer));$('status').textContent=(showAnswer?'答えを表示中です。':'間違いを探してみよう！')+(p.count==null?'':`（全部で${p.count}箇所）`);}
+function select(i){if(i<0||i>=problems.length)return;current=i;showAnswer=false;const p=problems[i];$('problem-title').textContent=`まちがいさがし #${p.id}`;left.src=path(p,'original');renderRight();buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));$('prev').disabled=i===0;$('next').disabled=i===problems.length-1;}
+$('toggle-answer').addEventListener('click',()=>{showAnswer=!showAnswer;renderRight();});$('prev').addEventListener('click',()=>select(current-1));$('next').addEventListener('click',()=>select(current+1));
+for(const img of [left,right])img.addEventListener('error',()=>{$('status').textContent='画像が読み込めません。画像の保存場所とファイル名を確認してください。';});
+function applyZoom(){const stage=$('zoom-stage');const base=Math.min(window.innerWidth*.84,zoomImage.naturalWidth||800);zoomImage.style.width=`${Math.round(base*scale)}px`;}
+function openZoom(img){scale=1;zoomImage.src=img.src;zoomImage.alt=img.alt;dialog.showModal();applyZoom();$('zoom-stage').scrollTo(0,0);}
+zoomImage.addEventListener('load',applyZoom);$('left-button').addEventListener('click',()=>openZoom(left));$('right-button').addEventListener('click',()=>openZoom(right));$('larger').addEventListener('click',()=>{scale=Math.min(4,scale+.5);applyZoom();});$('smaller').addEventListener('click',()=>{scale=Math.max(1,scale-.5);applyZoom();});$('close-zoom').addEventListener('click',()=>dialog.close());
+select(0);
+</script>
+</body>
+</html>

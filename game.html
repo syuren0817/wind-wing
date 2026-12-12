@@ -1,141 +1,328 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ja">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wind Wingの無料ゲーム一覧。神経衰弱やまちがいさがしなど、オリジナルイラストを使ったゲームを楽しめます。">
+  <title>ゲーム | Wind Wing</title>
+
+  <style>
+    :root {
+      --white: #FFFFFF;
+      --gray: #E9EDF0;
+      --light-blue: #DCEAF5;
+      --blue-green: #D9EFEB;
+      --teal: #397D79;
+      --text: #344C5D;
+      --sub-text: #71818D;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--text);
+      font-family: "Yu Gothic", "Meiryo", sans-serif;
+      line-height: 1.8;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--gray);
+    }
+
+    .header-inner {
+      min-height: 85px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: var(--teal);
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 4px;
+    }
+
+    .home-link {
+      color: var(--sub-text);
+      font-size: 13px;
+    }
+
+    .home-link:hover {
+      color: var(--teal);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #F4F9FB, #EAF6F2);
+      text-align: center;
+      padding: 75px 20px;
+    }
+
+    .hero-label {
+      color: var(--teal);
+      font-size: 12px;
+      letter-spacing: 5px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 38px);
+      letter-spacing: 4px;
+      margin: 15px 0;
+    }
+
+    .hero-description {
+      color: var(--sub-text);
+      font-size: 14px;
+    }
+
+    .game-section {
+      padding: 65px 0 80px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 25px;
+    }
+
+    .game-card {
+      border: 1px solid var(--gray);
+      border-radius: 18px;
+      background: #F7FAFC;
+      padding: 35px 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: 0.25s;
+    }
+
+    .game-card:nth-child(even) {
+      background: #F1F8F7;
+    }
+
+    a.game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--teal);
+      box-shadow: 0 10px 25px rgba(57, 125, 121, 0.1);
+    }
+
+    .game-card:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 4px;
+    }
+
+    .game-icon {
+      font-size: 65px;
+      margin-bottom: 15px;
+    }
+
+    .game-card h2 {
+      font-size: 24px;
+      margin: 0 0 12px;
+    }
+
+    .game-card p {
+      color: var(--sub-text);
+      font-size: 14px;
+      margin: 0 0 15px;
+    }
+
+    .game-detail {
+      color: var(--teal);
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .game-button {
+      display: inline-block;
+      margin-top: auto;
+      background: var(--light-blue);
+      color: var(--teal);
+      border-radius: 30px;
+      padding: 10px 25px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .future-message {
+      text-align: center;
+      color: var(--sub-text);
+      font-size: 13px;
+      margin: 40px 0;
+    }
+
+    .back-area {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .back-button {
+      display: inline-block;
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      border-radius: 30px;
+      padding: 12px 30px;
+      font-size: 13px;
+    }
+
+    .back-button:hover {
+      background: var(--blue-green);
+    }
+
+    footer {
+      border-top: 1px solid var(--gray);
+      text-align: center;
+      padding: 30px 15px;
+      color: var(--sub-text);
+      font-size: 12px;
+    }
+
+    /* スマートフォン対応 */
+
+    @media (max-width: 700px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-card {
+        padding: 30px 20px;
+      }
+
+      .logo {
+        font-size: 21px;
+      }
+
+      .hero {
+        padding: 55px 20px;
+      }
+
+      .game-section {
+        padding: 40px 0 60px;
+      }
+    }
+  </style>
+
+  <!-- Google Analytics (Wind Wing) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NL97V8QTQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-3NL97V8QTQ');
-</script>
-
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>メモリーカードゲーム | Wind Wing</title>
-<style>
-:root{font-family:system-ui,"Yu Gothic",Meiryo,sans-serif;color:#294253;background:#f1f8fb}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:30px auto;padding:20px}h1{text-align:center;color:#287f94}.panel{background:white;border:1px solid #d9e9ee;border-radius:20px;padding:22px;box-shadow:0 5px 18px #bdd5df44}a{color:#287f94}.controls{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:16px 0}fieldset{border:1px solid #c7dce4;border-radius:12px}legend{font-weight:bold}label{margin-right:12px;white-space:nowrap}button{cursor:pointer;border:0;border-radius:12px;padding:11px 20px;background:#298ba2;color:white;font-size:1rem;font-weight:bold}button:hover{background:#196c81}button:focus-visible,.card:focus-visible{outline:3px solid #f4a73c;outline-offset:3px}.stats{text-align:center;font-weight:bold;margin:18px 0}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:600px;margin:0 auto}.board.six{grid-template-columns:repeat(3,minmax(0,1fr));max-width:440px}.card{aspect-ratio:1/1;border:2px solid #7ab5c8;background:#b6dfea;color:#245c76;border-radius:13px;display:grid;place-items:center;font-size:clamp(1.6rem,6vw,3.5rem);padding:0;min-width:0;transition:background .15s}.card .front{display:none}.card.flipped,.card.matched{background:#fff7e5;border-color:#edc26d}.card.flipped .front,
-.card.matched .front {
-  display: block;
-  width: 100%;
-  height: 100%;
-}.card.flipped .back,.card.matched .back{display:none}.card.matched{background:#e7f7e7;border-color:#84c48d;cursor:default}.message{text-align:center;min-height:2em;margin-top:18px;font-weight:bold;color:#237e73}.note{text-align:center;color:#607b87;font-size:.9rem}@media(max-width:520px){main{margin:10px auto;padding:10px}.panel{padding:12px}.board{gap:7px}.card{border-radius:9px}}
-.board.twentyfour {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  max-width: 600px;
-}
-
-.card .front img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  border-radius: 8px;
-}
-</style>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3NL97V8QTQ');
+  </script>
 </head>
+
 <body>
-<main>
-<p><a href="index.html">← Wind Wing に戻る</a></p>
-<section class="panel">
-<h1>🃏 メモリーカードゲーム</h1>
-<p class="note">同じ絵柄を2枚そろえよう！</p>
-<div class="controls">
-<fieldset><legend>絵柄</legend><label><input type="radio" name="theme" value="animals" checked> どうぶつ</label><label><input type="radio" name="theme" value="kids"> Kigurumi Kids</label></fieldset>
-<fieldset><legend>枚数</legend><label><input type="radio" name="count" value="6"> 6枚</label><label><input type="radio" name="count" value="12"> 12枚</label><label><input type="radio" name="count" value="24" checked> 24枚</label></fieldset>
-</div>
-<div style="text-align:center"><button id="start" type="button">ゲームをはじめる・やり直す</button></div>
-<div class="stats" aria-live="polite"><span id="moves">手数：0</span>　<span id="time">時間：0秒</span>　<span id="pairs">ペア：0/12</span></div>
-<div id="board" class="board" aria-label="神経衰弱のカード"></div>
-<p id="message" class="message" role="status"></p>
-</section>
-</main>
-<script>
-'use strict';
-// オリジナルイラストの画像ファイル設定
-const themes = {
-  animals: Array.from(
-    { length: 12 },
-    (_, i) => ({
-      name: `どうぶつ${i + 1}`,
-      image: `images/game-animals/animal-${String(i + 1).padStart(2, '0')}.png`
-    })
-  ),
-  kids: Array.from(
-    { length: 12 },
-    (_, i) => ({
-      name: `キャラクター${i + 1}`,
-      image: `images/game-kigurumi/kigurumi-${String(i + 1).padStart(2, '0')}.png`
-    })
-  )
-};
-const board = document.getElementById('board');
-const message = document.getElementById('message');
-const movesEl = document.getElementById('moves');
-const timeEl = document.getElementById('time');
-const pairsEl = document.getElementById('pairs');
-let first = null, second = null, locked = false, moves = 0, matched = 0, totalPairs = 12;
-let startedAt = null, interval = null, flipTimeout = null, generation = 0;
-function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]];}return array;}
-function seconds(){return startedAt===null?0:Math.floor((Date.now()-startedAt)/1000);}
-function updateStats(){movesEl.textContent=`手数：${moves}`;timeEl.textContent=`時間：${seconds()}秒`;pairsEl.textContent=`ペア：${matched}/${totalPairs}`;}
-function startGame(){
-  generation++;
-  clearInterval(interval);clearTimeout(flipTimeout);
-  const theme=document.querySelector('input[name="theme"]:checked').value;
-  const count=Number(document.querySelector('input[name="count"]:checked').value);
-  totalPairs=count/2;first=null;second=null;locked=false;moves=0;matched=0;startedAt=null;
-  board.innerHTML='';board.classList.toggle('six',count===6);board.classList.toggle('twentyfour',count===24);message.textContent='カードを2枚選んでね！';
-  const chosen=shuffle([...themes[theme]]).slice(0,totalPairs);
- const deck = shuffle(
-  [...chosen, ...chosen].map((item, index) => ({
-    item,
-    id: index
-  }))
-);
 
-for (const card of deck) {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'card';
-  btn.setAttribute('aria-label', '裏向きのカード');
+  <header>
+    <div class="container header-inner">
+      <a class="logo" href="index.html">Wind Wing</a>
+      <a class="home-link" href="index.html">HOME</a>
+    </div>
+  </header>
 
-  btn.innerHTML = `
-    <span class="back" aria-hidden="true">✦</span>
-    <span class="front" aria-hidden="true">
-      <img src="${card.item.image}" alt="">
-    </span>
-  `;
+  <main>
 
-  btn.addEventListener('click', () => flip(btn, card.item.image));
-  board.appendChild(btn);
-}
-updateStats();
-}
-function flip(btn,symbol){
-  if(locked||btn.classList.contains('flipped')||btn.classList.contains('matched'))return;
-  if(startedAt===null){startedAt=Date.now();interval=setInterval(updateStats,500);}
-  btn.classList.add('flipped');btn.setAttribute('aria-label',`表向き：${symbol}`);
-  if(!first){first={btn,symbol};return;}
-  second={btn,symbol};moves++;
-  if(first.symbol===second.symbol){
-    first.btn.classList.add('matched');second.btn.classList.add('matched');
-    first.btn.disabled=true;second.btn.disabled=true;
-    first=null;second=null;matched++;message.textContent='そろった！ ✨';
-    if(matched===totalPairs){clearInterval(interval);message.textContent=`🎉 クリア！ ${moves}手・${seconds()}秒！`;}
-  }else{
-    locked=true;message.textContent='もう一度チャレンジ！';
-    const currentGeneration=generation;
-    flipTimeout=setTimeout(()=>{
-      if(currentGeneration!==generation)return;
-      for(const item of [first,second]){item.btn.classList.remove('flipped');item.btn.setAttribute('aria-label','裏向きのカード');}
-      first=null;second=null;locked=false;
-    },850);
-  }
-  updateStats();
-}
-document.getElementById('start').addEventListener('click',startGame);
-startGame();
-</script>
+    <section class="hero">
+      <div class="hero-label">GAMES</div>
+      <h1>ゲームの世界</h1>
+      <p class="hero-description">
+        オリジナルイラストで、<br>
+        楽しく遊んでみませんか？
+      </p>
+    </section>
+
+    <section class="game-section">
+      <div class="container">
+
+        <div class="game-grid">
+
+          <!-- 神経衰弱 -->
+
+          <a href="memory.html" class="game-card">
+
+            <div class="game-icon" aria-hidden="true">🃏</div>
+
+            <h2>神経衰弱</h2>
+
+            <p>
+              同じ絵柄のカードを2枚そろえよう！<br>
+              どうぶつやKigurumi Kidsの<br>
+              イラストで楽しめます。
+            </p>
+
+            <div class="game-detail">
+              6枚・12枚・24枚から選択可能
+            </div>
+
+            <span class="game-button">
+              ゲームで遊ぶ →
+            </span>
+
+          </a>
+
+          <!-- まちがいさがし -->
+
+          <a href="difference.html" class="game-card"></a>
+
+            <div class="game-icon" aria-hidden="true">🔍</div>
+
+            <h2>まちがいさがし</h2>
+
+            <p>
+              2枚のイラストを見比べて、<br>
+              隠れている間違いを探してみよう！
+            </p>
+
+            <div class="game-detail">
+              制限時間なし・答え合わせ付き
+            </div>
+
+            <span class="game-button">
+              ゲームで遊ぶ →
+            </span>
+
+          </a>
+
+        </div>
+
+        <p class="future-message">
+          今後もさまざまなゲームを追加予定です。
+        </p>
+
+        <div class="back-area">
+          <a href="index.html" class="back-button">
+            ← トップページに戻る
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Wind Wing / 結城朱煉
+  </footer>
+
 </body>
 </html>
