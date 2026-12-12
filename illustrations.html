@@ -755,13 +755,6 @@ const illustrations = [
     }))
   ),
 
-{ category: "kigurumi", subcategory: "character", title: "アマネ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/amane-hebi01.png", productUrl: "" },
-{ category: "kigurumi", subcategory: "character", title: "ヒナタ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/hinata-hebi01.png", productUrl: "" },
-{ category: "kigurumi", subcategory: "character", title: "レン｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/renn-hebi01.png", productUrl: "" },
-{ category: "kigurumi", subcategory: "character", title: "サクト｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/sakuto-hebi01.png", productUrl: "" },
-{ category: "kigurumi", subcategory: "character", title: "トワ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/towa-hebi01.png", productUrl: "" },
-{ category: "kigurumi", subcategory: "character", title: "ナギ｜ヘビの着ぐるみ", description: "Kigurumi Kids", image: "images/kigurumi/character/hebi/nagi-hebi01.png", productUrl: "" },
-
 {
   category: "kigurumi",
   subcategory: "video",
@@ -836,7 +829,8 @@ function shuffleIllustrations(items) {
 
   return shuffled;
 }
-    function renderGallery() {
+const displayedWorks = {};    
+function renderGallery() {
       animalTabs.hidden = currentSubcategory !== "character";
       const categories = ["kigurumi", "novel", "other"];
 
@@ -848,6 +842,7 @@ function shuffleIllustrations(items) {
 const works = currentAnimal === "all" && category === "kigurumi" && currentSubcategory === "character"
   ? shuffleIllustrations(getWorks(category))
   : getWorks(category);
+  displayedWorks[category] = works;
 
 
         gallery.innerHTML = works.map((work, index) => `
@@ -892,7 +887,7 @@ const works = currentAnimal === "all" && category === "kigurumi" && currentSubca
         button.addEventListener("click", () => {
           const category = button.dataset.category;
           const index = Number(button.dataset.index);
-          const works = getWorks(category);
+          const works = displayedWorks[category];
           openLightbox(works[index]);
         });
       });
