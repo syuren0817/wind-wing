@@ -413,7 +413,90 @@
     flex-direction: column;
     gap: 3px;
   }
-}</style>
+}
+/* SNS・活動サイト */
+
+.social-section {
+  background: #F7FAFC;
+}
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.social-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 8px;
+  border: 1px solid var(--gray);
+  border-radius: 15px;
+  background: #FFFFFF;
+  text-align: center;
+  transition: 0.25s;
+}
+
+.social-card:nth-child(even) {
+  background: #F1F8F7;
+}
+
+a.social-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--teal);
+  box-shadow: 0 8px 20px rgba(57, 125, 121, 0.10);
+}
+
+.social-card:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.social-icon {
+  font-size: 34px;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.social-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--text);
+}
+
+.social-message {
+  text-align: center;
+  color: var(--sub-text);
+  font-size: 13px;
+  margin-top: 30px;
+}
+
+.social-card.pending {
+  opacity: 0.6;
+}
+
+@media (max-width: 700px) {
+  .social-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .social-card {
+    padding: 20px 8px;
+  }
+
+  .social-icon {
+    font-size: 28px;
+  }
+
+  .social-name {
+    font-size: 13px;
+  }
+}
+</style>
 
 <!-- Google Analytics (Wind Wing) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NL97V8QTQ"></script>
@@ -435,10 +518,11 @@
 
       
 <nav>
-  <a href="#home">HOME</a>
-  <a href="#news">NEWS</a>
-  <a href="#contents">CONTENTS</a>
-  <a href="#about">ABOUT</a>
+<a href="#home">HOME</a>
+<a href="#news">NEWS</a>
+<a href="#contents">CONTENTS</a>
+<a href="#about">ABOUT</a>
+<a href="#social">SNS</a>
 </nav>
 
     </div>
@@ -483,6 +567,18 @@
       </div>
 
       <div class="news-list">
+        <div class="news-item">
+  <time class="news-date" datetime="2026-12-13">
+    2026.12.13
+  </time>
+  <p class="news-text">
+    新コンテンツ「占い」を公開しました！
+    <a href="tarot-one.html">タロット占い（ワンオラクル）</a>を
+    お楽しみいただけます。<br>
+    グッズ販売ショップの一覧を更新し、
+    SNS・活動サイトへのリンクを追加しました。
+  </p>
+</div>
 <div class="news-item">
   <time class="news-date" datetime="2026-12-12">
     2026.12.12
@@ -636,7 +732,119 @@
 
     </section>
 
-  </main>
+  
+<!-- SNS・活動サイト -->
+
+<section class="section social-section" id="social">
+
+  <div class="section-heading">
+    <span>SOCIAL MEDIA</span>
+    <h2>SNS・活動サイト</h2>
+    <p>
+      各SNSでもイラストや動画、最新情報を発信しています。
+    </p>
+  </div>
+
+  <div class="social-grid">
+
+    <!-- X -->
+    <a class="social-card"
+       href="https://x.com/syurenn0817"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#161616;" aria-hidden="true">𝕏</div>
+      <span class="social-name">X</span>
+    </a>
+
+    <!-- Instagram -->
+    <a class="social-card"
+       href="https://www.instagram.com/syuren0817/"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#C13584;" aria-hidden="true">📷</div>
+      <span class="social-name">Instagram</span>
+    </a>
+
+    <!-- TikTok -->
+    <a class="social-card"
+       href="https://www.tiktok.com/@syuren0817"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#161616;" aria-hidden="true">♪</div>
+      <span class="social-name">TikTok</span>
+    </a>
+
+    <!-- YouTube -->
+    <a class="social-card"
+       href="https://www.youtube.com/@%E6%9C%B1%E7%85%89-0817"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#FF0000;" aria-hidden="true">▶</div>
+      <span class="social-name">YouTube</span>
+    </a>
+
+    <!-- ニコニコ -->
+<a class="social-card"
+   href="https://www.nicovideo.jp/user/9474368"
+   target="_blank"
+   rel="noopener noreferrer">
+  <div class="social-icon" aria-hidden="true">📺</div>
+  <span class="social-name">ニコニコ</span>
+</a>
+    <!-- Threads -->
+    <a class="social-card"
+       href="https://www.threads.com/@syuren0817?hl=ja"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#161616;" aria-hidden="true">@</div>
+      <span class="social-name">Threads</span>
+    </a>
+
+    <!-- Pinterest -->
+    <a class="social-card"
+       href="https://jp.pinterest.com/syuren0817/"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#BD081C;" aria-hidden="true">Ⓟ</div>
+      <span class="social-name">Pinterest</span>
+    </a>
+
+    <!-- Bluesky -->
+    <a class="social-card"
+       href="https://bsky.app/profile/syuren0817.bsky.social"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" aria-hidden="true">🦋</div>
+      <span class="social-name">Bluesky</span>
+    </a>
+
+    <!-- pixiv -->
+    <a class="social-card"
+       href="https://www.pixiv.net/users/130465258"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#0096FA;" aria-hidden="true">P</div>
+      <span class="social-name">pixiv</span>
+    </a>
+
+    <!-- note -->
+    <a class="social-card"
+       href="https://note.com/syurenn0817"
+       target="_blank"
+       rel="noopener noreferrer">
+      <div class="social-icon" style="color:#333333;" aria-hidden="true">note</div>
+      <span class="social-name">note</span>
+    </a>
+
+  </div>
+
+  <p class="social-message">
+    お気軽にフォローしてください♪
+  </p>
+
+</section>
+
+</main>
 
   <!-- フッター -->
 

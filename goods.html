@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -98,7 +99,7 @@
 
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
@@ -114,7 +115,7 @@
       transition: 0.25s;
     }
 
-    .shop-card:nth-child(2) {
+    .shop-card:nth-child(even) {
       background: #F1F8F7;
     }
 
@@ -122,6 +123,11 @@
       transform: translateY(-5px);
       border-color: var(--teal);
       box-shadow: 0 10px 25px rgba(57, 125, 121, 0.1);
+    }
+
+    .shop-card:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 4px;
     }
 
     .shop-icon {
@@ -199,14 +205,14 @@
     }
   </style>
 
-<!-- Google Analytics (Wind Wing) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-3NL97V8QTQ"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-3NL97V8QTQ');
-</script>
+  <!-- Google Analytics (Wind Wing) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3NL97V8QTQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3NL97V8QTQ');
+  </script>
 </head>
 
 <body>
@@ -234,33 +240,59 @@
 
         <div class="shop-grid">
 
+          <!-- Tシャツトリニティ -->
           <a class="shop-card"
-             href="https://suzuri.jp/syurenn0817"
+             href="https://www.ttrinity.jp/shop/syuren0817/"
              target="_blank"
              rel="noopener noreferrer">
-            <div class="shop-icon">🎨</div>
-            <h2>SUZURI</h2>
-            <p>オリジナルグッズの販売ショップです。</p>
+            <div class="shop-icon" aria-hidden="true">👕</div>
+            <h2>Tシャツトリニティ</h2>
+            <p>
+              オリジナルデザインのTシャツや
+              アパレルグッズを販売しています。
+            </p>
             <span class="shop-button">ショップを見る ↗</span>
           </a>
 
+          <!-- ClubT -->
           <a class="shop-card"
              href="https://clubt.jp/100202"
              target="_blank"
              rel="noopener noreferrer">
-            <div class="shop-icon">🎁</div>
+            <div class="shop-icon" aria-hidden="true">🎁</div>
             <h2>ClubT</h2>
-            <p>オリジナルグッズの販売ショップです。</p>
+            <p>
+              オリジナルイラストを使用した
+              さまざまなグッズを販売しています。
+            </p>
             <span class="shop-button">ショップを見る ↗</span>
           </a>
 
+          <!-- SUZURI -->
           <a class="shop-card"
-             href="https://syuren0817.booth.pm/"
+             href="https://suzuri.jp/syurenn0817"
              target="_blank"
              rel="noopener noreferrer">
-            <div class="shop-icon">🛍️</div>
-            <h2>BOOTH</h2>
-            <p>オリジナル作品を取り扱うショップです。</p>
+            <div class="shop-icon" aria-hidden="true">🎨</div>
+            <h2>SUZURI</h2>
+            <p>
+              オリジナルグッズや
+              スマホ・PC用のデジタル壁紙を販売しています。
+            </p>
+            <span class="shop-button">ショップを見る ↗</span>
+          </a>
+
+          <!-- UP-T -->
+          <a class="shop-card"
+             href="https://market.up-t.jp/creator/6b0abf9b986de"
+             target="_blank"
+             rel="noopener noreferrer">
+            <div class="shop-icon" aria-hidden="true">🛍️</div>
+            <h2>UP-T</h2>
+            <p>
+              オリジナルデザインのTシャツや
+              さまざまなグッズを販売しています。
+            </p>
             <span class="shop-button">ショップを見る ↗</span>
           </a>
 
